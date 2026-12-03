@@ -15,6 +15,15 @@
     <AssemblyName>SysLens</AssemblyName>
   </PropertyGroup>
 
+  <!-- Single-file publish yields one SysLens.exe: native DLLs (WPF, MonoPosixHelper) and the PDB go inside it.
+       Kept here, not in the publish profile, because the Visual Studio profile dialog drops unknown properties. -->
+  <PropertyGroup>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
   <ItemGroup>
     <Resource Include="Assets\SysLens.ico" />
     <!-- Loaded by this logical name in Native/SigningRoot.cs. -->
